@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block content %}
+<h1>Admin Dashboard</h1>
+
+<div class="dashboard-stats">
+    <div class="stat-card">
+        <div class="stat-number">{{ total_providers }}</div>
+        <div>Total Providers</div>
+    </div>
+    
+    <div class="stat-card" style="background: #e74c3c;">
+        <div class="stat-number">{{ pending_approval }}</div>
+        <div>Pending Approval</div>
+    </div>
+    
+    <div class="stat-card" style="background: #27ae60;">
+        <div class="stat-number">{{ active_subscriptions }}</div>
+        <div>Active Subscriptions</div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Quick Actions</h3>
+    <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
+        <a href="{{ url_for('admin_providers') }}" style="background: #3498db; color: white; padding: 0.75rem 1.5rem; text-decoration: none; border-radius: 4px;">
+            Manage Providers
+        </a>
+        <a href="{{ url_for('admin_providers') }}?filter=pending" style="background: #e74c3c; color: white; padding: 0.75rem 1.5rem; text-decoration: none; border-radius: 4px;">
+            Review Pending
+        </a>
+    </div>
+</div>
+
+<div class="card">
+    <h3>System Overview</h3>
+    <p>Welcome to the Local Skilled Services Platform admin panel. Here you can:</p>
+    <ul style="margin-top: 1rem;">
+        <li>Review and approve new service provider registrations</li>
+        <li>Monitor subscription status and trial periods</li>
+        <li>Manage provider visibility and account status</li>
+        <li>View platform statistics and usage</li>
+    </ul>
+</div>
+{% endblock %}

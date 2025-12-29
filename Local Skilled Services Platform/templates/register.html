@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}Register as Service Provider{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Register as Service Provider</h2>
+    <p style="margin-bottom: 2rem; color: #666;">Get 15 days free trial to showcase your services</p>
+    
+    <form method="POST">
+        <div class="form-group">
+            <label for="full_name">Full Name *</label>
+            <input type="text" name="full_name" id="full_name" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="mobile">Mobile Number *</label>
+            <input type="tel" name="mobile" id="mobile" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="email">Email (Optional)</label>
+            <input type="email" name="email" id="email">
+        </div>
+        
+        <div class="form-group">
+            <label for="password">Password *</label>
+            <input type="password" name="password" id="password" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="service_category">Primary Service *</label>
+            <select name="service_category" id="service_category" required>
+                <option value="">Select Service</option>
+                <option value="Electrician">Electrician</option>
+                <option value="Plumber">Plumber</option>
+                <option value="Carpenter">Carpenter</option>
+                <option value="Painter">Painter</option>
+                <option value="AC Repair">AC Repair</option>
+                <option value="Cleaning">Cleaning</option>
+                <option value="Gardening">Gardening</option>
+                <option value="Appliance Repair">Appliance Repair</option>
+                <option value="Home Security">Home Security</option>
+                <option value="Pest Control">Pest Control</option>
+            </select>
+        </div>
+        
+        <div class="form-group">
+            <label for="sub_services">Sub-services / Specialties</label>
+            <textarea name="sub_services" id="sub_services" rows="3" placeholder="e.g., Wiring, Fan installation, Switch repair"></textarea>
+        </div>
+        
+        <div class="form-group">
+            <label for="experience">Experience (Years) *</label>
+            <input type="number" name="experience" id="experience" min="0" max="50" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="city">City *</label>
+            <input type="text" name="city" id="city" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="area">Area *</label>
+            <input type="text" name="area" id="area" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="pincode">Pincode *</label>
+            <input type="text" name="pincode" id="pincode" pattern="[0-9]{6}" required>
+        </div>
+        
+        <div class="form-group">
+            <label for="contact_preference">Contact Preference *</label>
+            <select name="contact_preference" id="contact_preference" required>
+                <option value="">Select Preference</option>
+                <option value="Call">Call Only</option>
+                <option value="WhatsApp">WhatsApp Only</option>
+                <option value="Both">Both Call & WhatsApp</option>
+            </select>
+        </div>
+        
+        <button type="submit">Register & Start Free Trial</button>
+    </form>
+    
+    <p style="text-align: center; margin-top: 1rem;">
+        Already have an account? <a href="{{ url_for('login') }}">Login here</a>
+    </p>
+</div>
+{% endblock %}

@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+
+{% block title %}Subscription Plans{% endblock %}
+
+{% block content %}
+<h1>Choose Your Subscription Plan</h1>
+<p style="text-align: center; margin-bottom: 3rem; color: #666;">
+    Keep your profile visible to customers with our affordable plans
+</p>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 800px; margin: 0 auto;">
+    
+    <!-- Quarterly Plan -->
+    <div class="card" style="text-align: center; border: 2px solid #3498db;">
+        <h3 style="color: #3498db; margin-bottom: 1rem;">Quarterly Plan</h3>
+        <div style="font-size: 2.5rem; font-weight: bold; color: #2c3e50; margin-bottom: 0.5rem;">₹99</div>
+        <div style="color: #666; margin-bottom: 2rem;">for 3 months</div>
+        
+        <ul style="text-align: left; margin-bottom: 2rem; padding-left: 1rem;">
+            <li>✅ Profile visible in search results</li>
+            <li>✅ Direct customer contact</li>
+            <li>✅ 3 months validity</li>
+            <li>✅ Customer support</li>
+        </ul>
+        
+        <a href="{{ url_for('subscribe', plan='quarterly') }}" 
+           style="background: #3498db; color: white; padding: 1rem 2rem; text-decoration: none; border-radius: 4px; display: inline-block; font-weight: bold;"
+           onclick="return confirm('Activate Quarterly Plan for ₹99?')">
+            Choose Quarterly
+        </a>
+    </div>
+    
+    <!-- Yearly Plan -->
+    <div class="card" style="text-align: center; border: 2px solid #27ae60; position: relative;">
+        <div style="background: #27ae60; color: white; padding: 0.5rem; position: absolute; top: -10px; left: 50%; transform: translateX(-50%); border-radius: 4px; font-size: 0.9rem;">
+            BEST VALUE
+        </div>
+        <h3 style="color: #27ae60; margin-bottom: 1rem; margin-top: 1rem;">Yearly Plan</h3>
+        <div style="font-size: 2.5rem; font-weight: bold; color: #2c3e50; margin-bottom: 0.5rem;">₹299</div>
+        <div style="color: #666; margin-bottom: 1rem;">for 12 months</div>
+        <div style="background: #d4edda; color: #155724; padding: 0.5rem; border-radius: 4px; margin-bottom: 2rem; font-size: 0.9rem;">
+            Save ₹97 compared to quarterly!
+        </div>
+        
+        <ul style="text-align: left; margin-bottom: 2rem; padding-left: 1rem;">
+            <li>✅ Profile visible in search results</li>
+            <li>✅ Direct customer contact</li>
+            <li>✅ 12 months validity</li>
+            <li>✅ Priority customer support</li>
+            <li>✅ Best value for money</li>
+        </ul>
+        
+        <a href="{{ url_for('subscribe', plan='yearly') }}" 
+           style="background: #27ae60; color: white; padding: 1rem 2rem; text-decoration: none; border-radius: 4px; display: inline-block; font-weight: bold;"
+           onclick="return confirm('Activate Yearly Plan for ₹299?')">
+            Choose Yearly
+        </a>
+    </div>
+</div>
+
+<div style="text-align: center; margin-top: 3rem;">
+    <div class="card" style="background: #f8f9fa; max-width: 600px; margin: 0 auto;">
+        <h4>Why Subscribe?</h4>
+        <ul style="text-align: left; margin-top: 1rem;">
+            <li><strong>Visibility:</strong> Only subscribed providers appear in customer searches</li>
+            <li><strong>Direct Contact:</strong> Customers can call or WhatsApp you directly</li>
+            <li><strong>No Commission:</strong> Keep 100% of your earnings</li>
+            <li><strong>Professional Profile:</strong> Showcase your skills and experience</li>
+        </ul>
+    </div>
+</div>
+
+<div style="text-align: center; margin-top: 2rem;">
+    <a href="{{ url_for('dashboard') }}" style="background: #95a5a6; color: white; padding: 0.75rem 1.5rem; text-decoration: none; border-radius: 4px;">
+        ← Back to Dashboard
+    </a>
+</div>
+
+<script>
+// Mock payment processing
+function processPayment(plan, amount) {
+    alert(`Payment processing for ${plan} plan (₹${amount})...\n\nThis is a demo - payment would be processed through a real payment gateway in production.`);
+    return true;
+}
+</script>
+{% endblock %}

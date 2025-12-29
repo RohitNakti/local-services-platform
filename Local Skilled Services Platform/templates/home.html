@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Local Skilled Services Platform{% endblock %}
+
+{% block content %}
+<div style="text-align: center; margin-bottom: 3rem;">
+    <h1>Find Local Skilled Professionals</h1>
+    <p>Connect with trusted electricians, plumbers, and other service providers in your area</p>
+</div>
+
+<div class="search-form">
+    <h2>Search Services</h2>
+    <form action="{{ url_for('search') }}" method="GET">
+        <div class="search-row">
+            <div class="form-group">
+                <label for="service">Service Type</label>
+                <select name="service" id="service">
+                    <option value="">All Services</option>
+                    <option value="Electrician">Electrician</option>
+                    <option value="Plumber">Plumber</option>
+                    <option value="Carpenter">Carpenter</option>
+                    <option value="Painter">Painter</option>
+                    <option value="AC Repair">AC Repair</option>
+                    <option value="Cleaning">Cleaning</option>
+                    <option value="Gardening">Gardening</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="city">City</label>
+                <input type="text" name="city" id="city" placeholder="Enter city">
+            </div>
+            <div class="form-group">
+                <label for="area">Area</label>
+                <input type="text" name="area" id="area" placeholder="Enter area">
+            </div>
+            <div class="form-group">
+                <button type="submit">Search</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+<div style="text-align: center; margin-top: 3rem;">
+    <h3>Popular Services</h3>
+    <div style="display: flex; justify-content: center; gap: 20px; margin-top: 1rem; flex-wrap: wrap;">
+        <a href="{{ url_for('search', service='Electrician') }}" style="background: #3498db; color: white; padding: 0.5rem 1rem; text-decoration: none; border-radius: 4px;">Electrician</a>
+        <a href="{{ url_for('search', service='Plumber') }}" style="background: #e74c3c; color: white; padding: 0.5rem 1rem; text-decoration: none; border-radius: 4px;">Plumber</a>
+        <a href="{{ url_for('search', service='Carpenter') }}" style="background: #f39c12; color: white; padding: 0.5rem 1rem; text-decoration: none; border-radius: 4px;">Carpenter</a>
+        <a href="{{ url_for('search', service='AC Repair') }}" style="background: #9b59b6; color: white; padding: 0.5rem 1rem; text-decoration: none; border-radius: 4px;">AC Repair</a>
+    </div>
+</div>
+{% endblock %}

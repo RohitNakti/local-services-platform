@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+
+{% block title %}Provider Dashboard{% endblock %}
+
+{% block content %}
+<h1>Welcome, {{ provider.full_name }}!</h1>
+
+<div class="dashboard-stats">
+    <div class="stat-card" style="background: {% if provider.is_approved %}#27ae60{% else %}#e74c3c{% endif %};">
+        <div class="stat-number">{{ 'Approved' if provider.is_approved else 'Pending' }}</div>
+        <div>Account Status</div>
+    </div>
+    
+    <div class="stat-card" style="background: {% if trial_days_left > 0 %}#f39c12{% else %}#e74c3c{% endif %};">
+        <div class="stat-number">{{ trial_days_left if trial_days_left > 0 else 0 }}</div>
+        <div>Trial Days Left</div>
+    </div>
+    
+    <div class="stat-card" style="background: {% if active_sub %}#27ae60{% else %}#95a5a6{% endif %};">
+        <div class="stat-number">{{ 'Active' if active_sub else 'None' }}</div>
+        <div>Subscription</div>
+    </div>
+</div>
+
+{% if not provider.is_approved %}
+<div class="card" style="background: #fff3cd; border-color: #ffeaa7;">
+    <h3>⏳ Account Under Review</h3>
+    <p>Your account is currently being reviewed by our admin team. You'll be notified once approved.</p>
+</div>
+{% endif %}
+
+{% if trial_days_left <= 0 and not active_sub %}
+<div class="card" style="background: #f8d7da; border-color: #f5c6cb;">
+    <h3>⚠️ Trial Expired</h3>
+    <p>Your free trial has expired. Subscribe now to keep your profile visible to customers.</p>
+    <a href="{{ url_for('subscription') }}" style="background: #e74c3c; color: white; padding: 0.75rem 1.5rem; text-decoration: none; border-radius: 4px; display: inline-block; margin-top: 1rem;">
+        View Subscription Plans
+    </a>
+</div>
+{% elif trial_days_left <= 3 and not active_sub %}
+<div class="card" style="background: #fff3cd; border-color: #ffeaa7;">
+    <h3>⏰ Trial Ending Soon</h3>
+    <p>Your free trial expires in {{ trial_days_left }} days. Subscribe now to avoid service interruption.</p>
+    <a href="{{ url_for('subscription') }}" style="background: #f39c12; color: white; padding: 0.75rem 1.5rem; text-decoration: none; border-radius: 4px; display: inline-block; margin-top: 1rem;">
+        View Subscription Plans
+    </a>
+</div>
+{% endif %}
+
+{% if active_sub %}
+<div class="card" style="background: #d4edda; border-color: #c3e6cb;">
+    <h3>✅ Active Subscription</h3>
+    <p><strong>Plan:</strong> {{ active_sub.plan_type.title() }}</p>
+    <p><strong>Valid Until:</strong> {{ active_sub.end_date.strftime('%B %d, %Y') }}</p>
+    <p>Your profile is visible to customers. Keep providing great service!</p>
+</div>
+{% endif %}
+
+<div class="card">
+    <h3>Your Profile Information</h3>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1rem;">
+        <div>
+            <p><strong>Service:</strong> {{ provider.service_category }}</p>
+            <p><strong>Experience:</strong> {{ provider.experience }} years</p>
+            <p><strong>Location:</strong> {{ provider.area }}, {{ provider.city }}</p>
+        </div>
+        <div>
+            <p><strong>Mobile:</strong> {{ provider.mobile }}</p>
+            <p><strong>Email:</strong> {{ provider.email or 'Not provided' }}</p>
+            <p><strong>Contact Preference:</strong> {{ provider.contact_preference }}</p>
+        </div>
+    </div>
+</div>
+
+<div style="text-align: center; margin-top: 2rem;">
+    <a href="{{ url_for('subscription') }}" style="background: #3498db; color: white; padding: 0.75rem 1.5rem; text-decoration: none; border-radius: 4px; margin-right: 1rem;">
+        Manage Subscription
+    </a>
+    <a href="{{ url_for('provider_profile', id=provider.id) }}" style="background: #34495e; color: white; padding: 0.75rem 1.5rem; text-decoration: none; border-radius: 4px;">
+        View Public Profile
+    </a>
+</div>
+{% endblock %}
